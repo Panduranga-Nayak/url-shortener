@@ -52,7 +52,7 @@ export class ClickDataProcessingCron extends AbstractCron {
                 map(getClickEvents, e => e.toObject().trackingUrlId?.toString())
                 .filter(Boolean)
             )
-          ];
+          ] as string[];
         
         const shortUrlIds = [
             ...new Set(

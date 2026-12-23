@@ -46,7 +46,7 @@ export class KafkaClickEvent extends AbstractKafkaConsumer {
                 trackingUrlId = null;
             }
         } else {
-            trackingUrlId = getTrackingUrl.trackingId
+            trackingUrlId = getTrackingUrl.trackingUrlId || null
         }
 
         const insertObj = { trackingUrlId, shortUrlId, ipAddress, userAgent, clickedAt };

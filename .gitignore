@@ -1,4 +1,4 @@
 node_modules
-package-lock.json
 private.pem
 .env
+.DS_Store

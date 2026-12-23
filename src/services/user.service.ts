@@ -37,7 +37,7 @@ export class UserService {
         return await this.userDAO.toggleUserStatus(userId, isActive);
     }
 
-    private async create(user: { email: string, provider: string, providerUserId: string }, refreshToken: string) {
+    private async create(user: { email: string, provider: string, providerUserId: string }) {
         const newUser = await this.userDAO.createUser(new User({ email: user.email }));
 
         //create auth
@@ -47,12 +47,7 @@ export class UserService {
             providerUserId: user.providerUserId
         });
 
-        return {
-            userId: newUser.id,
-            refreshToken: refreshToken,
-            authorizationType: user.provider,
-        }
-
+        return newUser;
     }
 
     public async findOrCreate(data: FindOrCreateRequest) {
@@ -64,7 +59,7 @@ export class UserService {
 
         let user: any = findUser;
         if (!findUser) {
-            user = await this.create({ email, provider: profile.provider, providerUserId: profile.id }, refreshToken);
+            user = await this.create({ email, provider: profile.provider, providerUserId: profile.id });
             log.info(functionName, "createUser", user);
             
             await this.kafkaProducer.sendMessage(KafkaTopics.EMAIL_EVENTS, {

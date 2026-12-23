@@ -87,7 +87,7 @@ export class ShortUrlService {
 
     private async generateShortUrlCode(originalUrl: string) {
         const randomSalt = generateRandomSalt();
-        const combined = `${randomSalt}:${Date.now}:${originalUrl}`;
+        const combined = `${randomSalt}:${Date.now()}:${originalUrl}`;
 
         const hash = crypto.createHash('sha256').update(combined).digest('hex');
         const hashNumber = BigInt('0x' + hash.slice(0, 16));
